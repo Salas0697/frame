@@ -9,7 +9,13 @@
     clean: [], film: [['contrast', 1.02], ['saturate', .88], ['sepia', .13]],
     soft: [['contrast', .96], ['saturate', .93], ['brightness', 1.02]],
     mono: [['grayscale', 1], ['contrast', 1.05]],
-    punchy: [['contrast', 1.08], ['saturate', 1.18]]
+    punchy: [['contrast', 1.08], ['saturate', 1.18]],
+    vintage_matte: [["contrast",0.88],["saturate",0.68],["sepia",0.2],["brightness",1.035]],
+    espresso: [["contrast",0.94],["saturate",0.64],["sepia",0.36],["brightness",0.96]],
+    olive: [["contrast",0.9],["saturate",0.52],["sepia",0.16]],
+    blue_hour: [["contrast",0.91],["saturate",0.56],["brightness",1.06]],
+    nostalgic_90s: [["contrast",0.93],["saturate",0.79],["sepia",0.12],["brightness",1.02]],
+    silver_fade: [["grayscale",1],["contrast",0.82],["brightness",1.035]]
   };
   const recipe = finish => recipes[finish] || recipes.clean;
   const clamp = n => Math.max(0, Math.min(255, n));

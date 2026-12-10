@@ -68,7 +68,7 @@ test('real JavaScript detector boxes are consumed; unavailable detection keeps w
 test('preview and PNG finishes agree on background, photo and paper; text respects layer order',async({page})=>{
  await detector(page);await page.goto('/');await importPhotos(page, false, 2);
  await page.evaluate(()=>{const photo=S.photos[0];S.frameLocation=null;S.slides=[{id:'parity',bg:'#1464aa',palette:[[20,100,170]],layers:[{id:'photo',type:'img',photo,x:30,y:40,w:120,h:160,rot:0,z:1,zoom:1,offX:0,offY:0},{id:'text',type:'text',text:'MMMMMMMM',x:190,y:210,w:130,size:24,color:'#ff0000',font:'sans',weight:700,rot:0,z:2},{id:'paper',type:'deco',x:180,y:190,w:140,h:120,color:'#daa870',rot:0,z:3,kind:'rect'}]}];S.currentSlide=0;renderAll()});
- for(const finish of ['clean','film','soft','mono','punchy']){
+ for(const finish of ['clean','film','soft','mono','punchy','vintage_matte','espresso','olive','blue_hour','nostalgic_90s','silver_fade']){
   await page.evaluate(f=>{S.finish=f;renderAll()},finish);await expect(page.locator('#stage .imgLayer')).toBeVisible();
   const slide=page.locator('#stage .slide'),box=await slide.boundingBox(),shot=await slide.screenshot();
   const result=await page.evaluate(async({bytes,width,height})=>{

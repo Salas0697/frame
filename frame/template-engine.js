@@ -167,7 +167,7 @@
         pool = pool.filter(p=>!used.has(p.id)); totalFit += assigned.fit; fitCount++;
       }
       const wantedHero=pool.find(p=>p.id===heroPhotoId);
-      if(wantedHero || (pool.length>=4 && (family.curated||['story','impact'].includes(brief.purpose)))){
+      if(wantedHero || (!family.collageFirst && pool.length>=4 && (family.curated||['story','impact'].includes(brief.purpose)))){
         const hero=wantedHero||[...pool].sort((a,b)=>heroScore(b,W,H)-heroScore(a,W,H))[0];
         const covers=family.covers||[{id:'editorial_hero',slots:[{x:.08,y:.06,w:.84,h:.80}],captionRegion:{x:.08,y:.9,w:.84,h:.06}}];
         const freshCovers=covers.filter(v=>v.id!==previous?.layouts?.[0]);
@@ -227,6 +227,8 @@
           if (v.id===slides.at(-1)?.frameLayout) score-=5;
           if (family.id==='museum_notes' && slides.length && pool.length>=2 && pool.length<=3 && v.photoCount===2) score+=20;
           if (brief.purpose==='impact' && !slides.length && v.photoCount===1) score+=12;
+          if(family.collageFirst && !slides.length && v.id===family.variants[0].id)score+=22;
+          if(family.collageFirst && slides.length && v.photoCount===1 && pool.length>1)score-=8;
           ranked.push({v,a,score});
         }
         ranked.sort((a,b)=>b.score-a.score);
