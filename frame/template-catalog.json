@@ -6074,10 +6074,667 @@
           }
         }
       ]
+    },
+    {
+      "id": "retro_porcelain",
+      "name": "Porcelana vintage",
+      "description": "Tres franjas con borde marfil.",
+      "priority": 3,
+      "initialWeight": 5,
+      "preferPurpose": [
+        "memory",
+        "story",
+        "showcase"
+      ],
+      "preferVibe": [
+        "natural",
+        "soft",
+        "clean"
+      ],
+      "background": "#f8f5ef",
+      "sourceIds": [
+        "frame_original"
+      ],
+      "collection": "retro_collage",
+      "visualRecipe": "none",
+      "collageFirst": true,
+      "curated": true,
+      "variants": [
+        {
+          "id": "retro_porcelain_collage",
+          "pageSpan": 1,
+          "photoCount": 3,
+          "slots": [
+            {
+              "x": 0.06,
+              "y": 0.06,
+              "w": 0.88,
+              "h": 0.2786666666666667,
+              "rotation": 0
+            },
+            {
+              "x": 0.06,
+              "y": 0.3606666666666667,
+              "w": 0.88,
+              "h": 0.2786666666666667,
+              "rotation": 0
+            },
+            {
+              "x": 0.06,
+              "y": 0.6613333333333333,
+              "w": 0.88,
+              "h": 0.2786666666666667,
+              "rotation": 0
+            }
+          ]
+        },
+        {
+          "id": "retro_porcelain_alternate",
+          "pageSpan": 1,
+          "photoCount": 2,
+          "slots": [
+            {
+              "x": 0.06,
+              "y": 0.06,
+              "w": 0.88,
+              "h": 0.429,
+              "rotation": 0
+            },
+            {
+              "x": 0.06,
+              "y": 0.511,
+              "w": 0.88,
+              "h": 0.429,
+              "rotation": 0
+            }
+          ]
+        }
+      ],
+      "covers": [
+        {
+          "id": "retro_porcelain_cover_a",
+          "pageSpan": 1,
+          "photoCount": 1,
+          "slots": [
+            {
+              "x": 0.065,
+              "y": 0.055,
+              "w": 0.87,
+              "h": 0.86,
+              "rotation": 0
+            }
+          ]
+        },
+        {
+          "id": "retro_porcelain_cover_b",
+          "pageSpan": 1,
+          "photoCount": 1,
+          "slots": [
+            {
+              "x": 0.12,
+              "y": 0.1,
+              "w": 0.8,
+              "h": 0.78,
+              "rotation": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "retro_contact",
+      "name": "Contacto retro",
+      "description": "Franjas fotográficas a sangre.",
+      "priority": 3,
+      "initialWeight": 5,
+      "preferPurpose": [
+        "memory",
+        "story",
+        "showcase"
+      ],
+      "preferVibe": [
+        "natural",
+        "soft",
+        "clean"
+      ],
+      "background": "#342d27",
+      "sourceIds": [
+        "frame_original"
+      ],
+      "collection": "retro_collage",
+      "visualRecipe": "none",
+      "collageFirst": true,
+      "curated": true,
+      "variants": [
+        {
+          "id": "retro_contact_collage",
+          "pageSpan": 1,
+          "photoCount": 3,
+          "slots": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 0.3333333333333333,
+              "rotation": 0
+            },
+            {
+              "x": 0,
+              "y": 0.3333333333333333,
+              "w": 1,
+              "h": 0.3333333333333333,
+              "rotation": 0
+            },
+            {
+              "x": 0,
+              "y": 0.6666666666666666,
+              "w": 1,
+              "h": 0.3333333333333333,
+              "rotation": 0
+            }
+          ]
+        },
+        {
+          "id": "retro_contact_alternate",
+          "pageSpan": 1,
+          "photoCount": 2,
+          "slots": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 0.5,
+              "rotation": 0
+            },
+            {
+              "x": 0,
+              "y": 0.5,
+              "w": 1,
+              "h": 0.5,
+              "rotation": 0
+            }
+          ]
+        }
+      ],
+      "covers": [
+        {
+          "id": "retro_contact_cover_a",
+          "pageSpan": 1,
+          "photoCount": 1,
+          "slots": [
+            {
+              "x": 0.069,
+              "y": 0.055,
+              "w": 0.862,
+              "h": 0.86,
+              "rotation": 0
+            }
+          ]
+        },
+        {
+          "id": "retro_contact_cover_b",
+          "pageSpan": 1,
+          "photoCount": 1,
+          "slots": [
+            {
+              "x": 0.12,
+              "y": 0.1,
+              "w": 0.8,
+              "h": 0.78,
+              "rotation": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "retro_powder",
+      "name": "Azul nostalgia",
+      "description": "Marcos azul empolvado.",
+      "priority": 3,
+      "initialWeight": 5,
+      "preferPurpose": [
+        "memory",
+        "story",
+        "showcase"
+      ],
+      "preferVibe": [
+        "natural",
+        "soft",
+        "clean"
+      ],
+      "background": "#a8c9df",
+      "sourceIds": [
+        "frame_original"
+      ],
+      "collection": "retro_collage",
+      "visualRecipe": "none",
+      "collageFirst": true,
+      "curated": true,
+      "variants": [
+        {
+          "id": "retro_powder_collage",
+          "pageSpan": 1,
+          "photoCount": 3,
+          "slots": [
+            {
+              "x": 0.075,
+              "y": 0.075,
+              "w": 0.85,
+              "h": 0.26466666666666666,
+              "rotation": 0
+            },
+            {
+              "x": 0.075,
+              "y": 0.3676666666666667,
+              "w": 0.85,
+              "h": 0.26466666666666666,
+              "rotation": 0
+            },
+            {
+              "x": 0.075,
+              "y": 0.6603333333333333,
+              "w": 0.85,
+              "h": 0.26466666666666666,
+              "rotation": 0
+            }
+          ]
+        },
+        {
+          "id": "retro_powder_alternate",
+          "pageSpan": 1,
+          "photoCount": 4,
+          "slots": [
+            {
+              "x": 0.075,
+              "y": 0.075,
+              "w": 0.411,
+              "h": 0.411,
+              "rotation": 0
+            },
+            {
+              "x": 0.514,
+              "y": 0.075,
+              "w": 0.411,
+              "h": 0.411,
+              "rotation": 0
+            },
+            {
+              "x": 0.075,
+              "y": 0.514,
+              "w": 0.411,
+              "h": 0.411,
+              "rotation": 0
+            },
+            {
+              "x": 0.514,
+              "y": 0.514,
+              "w": 0.411,
+              "h": 0.411,
+              "rotation": 0
+            }
+          ]
+        }
+      ],
+      "covers": [
+        {
+          "id": "retro_powder_cover_a",
+          "pageSpan": 1,
+          "photoCount": 1,
+          "slots": [
+            {
+              "x": 0.07300000000000001,
+              "y": 0.055,
+              "w": 0.854,
+              "h": 0.86,
+              "rotation": 0
+            }
+          ]
+        },
+        {
+          "id": "retro_powder_cover_b",
+          "pageSpan": 1,
+          "photoCount": 1,
+          "slots": [
+            {
+              "x": 0.12,
+              "y": 0.1,
+              "w": 0.8,
+              "h": 0.78,
+              "rotation": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "retro_olive",
+      "name": "Mosaico oliva",
+      "description": "Cuatro escenas y uniones limpias.",
+      "priority": 3,
+      "initialWeight": 5,
+      "preferPurpose": [
+        "memory",
+        "story",
+        "showcase"
+      ],
+      "preferVibe": [
+        "natural",
+        "soft",
+        "clean"
+      ],
+      "background": "#777c68",
+      "sourceIds": [
+        "frame_original"
+      ],
+      "collection": "retro_collage",
+      "visualRecipe": "none",
+      "collageFirst": true,
+      "curated": true,
+      "variants": [
+        {
+          "id": "retro_olive_collage",
+          "pageSpan": 1,
+          "photoCount": 4,
+          "slots": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 0.498,
+              "h": 0.498,
+              "rotation": 0
+            },
+            {
+              "x": 0.502,
+              "y": 0,
+              "w": 0.498,
+              "h": 0.498,
+              "rotation": 0
+            },
+            {
+              "x": 0,
+              "y": 0.502,
+              "w": 0.498,
+              "h": 0.498,
+              "rotation": 0
+            },
+            {
+              "x": 0.502,
+              "y": 0.502,
+              "w": 0.498,
+              "h": 0.498,
+              "rotation": 0
+            }
+          ]
+        },
+        {
+          "id": "retro_olive_alternate",
+          "pageSpan": 1,
+          "photoCount": 2,
+          "slots": [
+            {
+              "x": 0.045,
+              "y": 0.045,
+              "w": 0.91,
+              "h": 0.448,
+              "rotation": 0
+            },
+            {
+              "x": 0.045,
+              "y": 0.507,
+              "w": 0.91,
+              "h": 0.448,
+              "rotation": 0
+            }
+          ]
+        }
+      ],
+      "covers": [
+        {
+          "id": "retro_olive_cover_a",
+          "pageSpan": 1,
+          "photoCount": 1,
+          "slots": [
+            {
+              "x": 0.077,
+              "y": 0.055,
+              "w": 0.846,
+              "h": 0.86,
+              "rotation": 0
+            }
+          ]
+        },
+        {
+          "id": "retro_olive_cover_b",
+          "pageSpan": 1,
+          "photoCount": 1,
+          "slots": [
+            {
+              "x": 0.12,
+              "y": 0.1,
+              "w": 0.8,
+              "h": 0.78,
+              "rotation": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "retro_diary",
+      "name": "Diario de domingo",
+      "description": "Una escena amplia y dos detalles.",
+      "priority": 3,
+      "initialWeight": 5,
+      "preferPurpose": [
+        "memory",
+        "story",
+        "showcase"
+      ],
+      "preferVibe": [
+        "natural",
+        "soft",
+        "clean"
+      ],
+      "background": "#e8dfd1",
+      "sourceIds": [
+        "frame_original"
+      ],
+      "collection": "retro_collage",
+      "visualRecipe": "none",
+      "collageFirst": true,
+      "curated": true,
+      "variants": [
+        {
+          "id": "retro_diary_collage",
+          "pageSpan": 1,
+          "photoCount": 3,
+          "slots": [
+            {
+              "x": 0.055,
+              "y": 0.055,
+              "w": 0.89,
+              "h": 0.52,
+              "rotation": 0
+            },
+            {
+              "x": 0.055,
+              "y": 0.597,
+              "w": 0.434,
+              "h": 0.348,
+              "rotation": 0
+            },
+            {
+              "x": 0.511,
+              "y": 0.597,
+              "w": 0.434,
+              "h": 0.348,
+              "rotation": 0
+            }
+          ]
+        },
+        {
+          "id": "retro_diary_alternate",
+          "pageSpan": 1,
+          "photoCount": 2,
+          "slots": [
+            {
+              "x": 0.075,
+              "y": 0.075,
+              "w": 0.4125,
+              "h": 0.85,
+              "rotation": 0
+            },
+            {
+              "x": 0.5125,
+              "y": 0.075,
+              "w": 0.4125,
+              "h": 0.85,
+              "rotation": 0
+            }
+          ]
+        }
+      ],
+      "covers": [
+        {
+          "id": "retro_diary_cover_a",
+          "pageSpan": 1,
+          "photoCount": 1,
+          "slots": [
+            {
+              "x": 0.081,
+              "y": 0.055,
+              "w": 0.838,
+              "h": 0.86,
+              "rotation": 0
+            }
+          ]
+        },
+        {
+          "id": "retro_diary_cover_b",
+          "pageSpan": 1,
+          "photoCount": 1,
+          "slots": [
+            {
+              "x": 0.12,
+              "y": 0.1,
+              "w": 0.8,
+              "h": 0.78,
+              "rotation": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "retro_twilight",
+      "name": "Luz de tarde",
+      "description": "Díptico de cine, con márgenes oscuros.",
+      "priority": 3,
+      "initialWeight": 5,
+      "preferPurpose": [
+        "memory",
+        "story",
+        "showcase"
+      ],
+      "preferVibe": [
+        "natural",
+        "soft",
+        "clean"
+      ],
+      "background": "#342b28",
+      "sourceIds": [
+        "frame_original"
+      ],
+      "collection": "retro_collage",
+      "visualRecipe": "none",
+      "collageFirst": true,
+      "curated": true,
+      "variants": [
+        {
+          "id": "retro_twilight_collage",
+          "pageSpan": 1,
+          "photoCount": 2,
+          "slots": [
+            {
+              "x": 0.04,
+              "y": 0.04,
+              "w": 0.92,
+              "h": 0.454,
+              "rotation": 0
+            },
+            {
+              "x": 0.04,
+              "y": 0.506,
+              "w": 0.92,
+              "h": 0.454,
+              "rotation": 0
+            }
+          ]
+        },
+        {
+          "id": "retro_twilight_alternate",
+          "pageSpan": 1,
+          "photoCount": 3,
+          "slots": [
+            {
+              "x": 0.04,
+              "y": 0.04,
+              "w": 0.92,
+              "h": 0.4,
+              "rotation": 0
+            },
+            {
+              "x": 0.04,
+              "y": 0.452,
+              "w": 0.45,
+              "h": 0.508,
+              "rotation": 0
+            },
+            {
+              "x": 0.502,
+              "y": 0.452,
+              "w": 0.458,
+              "h": 0.508,
+              "rotation": 0
+            }
+          ]
+        }
+      ],
+      "covers": [
+        {
+          "id": "retro_twilight_cover_a",
+          "pageSpan": 1,
+          "photoCount": 1,
+          "slots": [
+            {
+              "x": 0.085,
+              "y": 0.055,
+              "w": 0.83,
+              "h": 0.86,
+              "rotation": 0
+            }
+          ]
+        },
+        {
+          "id": "retro_twilight_cover_b",
+          "pageSpan": 1,
+          "photoCount": 1,
+          "slots": [
+            {
+              "x": 0.12,
+              "y": 0.1,
+              "w": 0.8,
+              "h": 0.78,
+              "rotation": 0
+            }
+          ]
+        }
+      ]
     }
   ],
   "version": "editorial-1",
   "edition": "Editorial Library 02",
-  "libraryRevision": "2026-10-01",
+  "libraryRevision": "premium-retro-v02",
   "diversityPolicy": "Compare rendered geometry without photo IDs; preserve source crops and vary scale, anchor, density and graphic recipe."
 }

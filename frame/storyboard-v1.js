@@ -22,7 +22,7 @@
     result.slides.forEach((sl,index)=>{if(fixed.some(x=>x.sl===sl))return;const settings=pageDesigns.get(index)||S.frameDesign;if(pageDesigns.has(index))sl.frameDesignOverride=clone(settings);FrameDesign.apply(sl,settings)});
     S.slides = FrameNarrative.sequence(result.slides,S.frameNarrative);
     S.frameArtDirection = result.familyId||S.frameArtDirection;
-    S.frameLastDesign = {dir:S.frameArtDirection,signature:engine.signature(result.slides),visualSignature:engine.visualSignature(S.slides),openingGeometry:engine.geometry(S.slides[0]||{layers:[]}),recentGeometry:result.recentGeometry||S.frameLastDesign?.recentGeometry||[],layouts:result.slides.map(sl=>sl.frameLayout),recentFamilies:result.recentFamilies||S.frameLastDesign?.recentFamilies||[]};
+    S.frameLastDesign = {dir:S.frameArtDirection,signature:engine.signature(result.slides),visualSignature:engine.visualSignature(S.slides),openingGeometry:engine.geometry(S.slides[0]||{layers:[]}),recentGeometry:result.recentGeometry||S.frameLastDesign?.recentGeometry||[],layouts:result.slides.map(sl=>sl.frameLayout),recentFamilies:result.recentFamilies||S.frameLastDesign?.recentFamilies||[],recentStructures:result.recentStructures||[],recentOpeners:result.recentOpeners||[]};
     S.currentSlide = Math.min(S.currentSlide||0,S.slides.length-1); S.selected = null; S.selectedType = null;
   }
   window.FRAME_togglePageLock = index => {

@@ -37,7 +37,7 @@
   }
   $('#albumDirection').onchange=()=>{if(blocked()||!S.photos.length)return;pushHistory();S.frameNarrative=$('#albumDirection').value;window.FRAME_generateStory();renderAll()};
   function thumbnail(slide){
-    const wrap=document.createElement('div');wrap.className='proposalPage';wrap.style.height=FrameFormats.dimensions(slide.frameFormat||S.frameFormat)[1]*.3+'px';wrap.style.background=slide.bg;wrap.style.filter=FrameFinish.filter(S.finish);
+    const wrap=document.createElement('div');wrap.className='proposalPage';wrap.style.height=FrameFormats.dimensions(slide.frameFormat||S.frameFormat)[1]*.3+'px';wrap.style.background=slide.bg;wrap.style.filter=FrameFinish.filter(S.finish,S.finishIntensity??100);
     for(const l of [...slide.layers].filter(l=>!l.hidden).sort((a,b)=>a.z-b.z)){
       let el;
       if(l.type==='img'){

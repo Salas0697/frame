@@ -9,13 +9,26 @@
     clean: [], film: [['contrast', 1.02], ['saturate', .88], ['sepia', .13]],
     soft: [['contrast', .96], ['saturate', .93], ['brightness', 1.02]],
     mono: [['grayscale', 1], ['contrast', 1.05]],
-    punchy: [['contrast', 1.08], ['saturate', 1.18]]
+    punchy: [['contrast', 1.08], ['saturate', 1.18]],
+    vintage_matte: [["contrast",0.88],["saturate",0.68],["sepia",0.2],["brightness",1.035]],
+    espresso: [["contrast",0.94],["saturate",0.64],["sepia",0.36],["brightness",0.96]],
+    olive: [["contrast",0.9],["saturate",0.52],["sepia",0.16]],
+    blue_hour: [["contrast",0.91],["saturate",0.56],["brightness",1.06]],
+    nostalgic_90s: [["contrast",0.93],["saturate",0.79],["sepia",0.12],["brightness",1.02]],
+    silver_fade: [["grayscale",1],["contrast",0.82],["brightness",1.035]]
   };
-  const recipe = finish => recipes[finish] || recipes.clean;
+  const recipe = (finish,intensity=100) => {
+    const n=Number(intensity),t=Number.isFinite(n)?Math.max(0,Math.min(1,n/100)):1;
+    if(t===0)return [];
+    return (recipes[finish]||recipes.clean).map(([name,value])=>{
+      const neutral=['sepia','grayscale'].includes(name)?0:1;
+      return [name,Number((neutral+(value-neutral)*t).toFixed(6))];
+    });
+  };
   const clamp = n => Math.max(0, Math.min(255, n));
-  function filter(finish) { return recipe(finish).map(([name, value]) => `${name}(${value})`).join(' ') || 'none'; }
-  function apply(imageData, finish) {
-    const steps = recipe(finish), data = imageData.data;
+  function filter(finish,intensity=100) { return recipe(finish,intensity).map(([name, value]) => `${name}(${value})`).join(' ') || 'none'; }
+  function apply(imageData, finish, intensity=100) {
+    const steps = recipe(finish,intensity), data = imageData.data;
     if (!steps.length) return imageData;
     for (let i = 0; i < data.length; i += 4) {
       let r = data[i], g = data[i + 1], b = data[i + 2];
