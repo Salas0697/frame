@@ -46,20 +46,24 @@
   }
   function assign(variant, pool, random, allowOverlap = false, W=340, H=425) {
     if (variant.photoCount > pool.length) return null;
-    const free = [...pool], assigned = new Array(variant.slots.length);
+    const free = [...pool], assigned = new Array(variant.slots.length), editorial=variant.id.startsWith('gallery_book_');
     // Constrained small cells get first choice; groups remain available for large slots.
     const order = variant.slots.map((s, i) => ({s, i})).sort((a,b) => a.s.w*a.s.h - b.s.w*b.s.h);
     let fit = 0;
     for (const {s, i} of order) {
       const ranked = free.map(p => {
         let slot = s, c = crop(p, s.w * W, s.h * H);
-        if (p.faceAnalysisStatus==='unavailable' || (variant.photoCount === 1 && !((variant.id.startsWith('bleed_')||variant.id.startsWith('full_bleed_')) && c.safe && c.retained >= .68))) { slot = fittedSlot(s, p, W, H); c = crop(p, slot.w * W, slot.h * H); }
+        if (p.faceAnalysisStatus==='unavailable' || (editorial && (!c.safe || c.retained<(variant.photoCount===1?.76:.64))) || (variant.photoCount === 1 && !(editorial&&c.safe&&c.retained>=.76) && !((variant.id.startsWith('bleed_')||variant.id.startsWith('full_bleed_')) && c.safe && c.retained >= .68))) { slot = fittedSlot(s, p, W, H); c = crop(p, slot.w * W, slot.h * H); }
         const count = p.faceCount || faces(p).length, area = slot.w * slot.h;
         const dense = variant.photoCount > 1;
         const safe = c.safe && !(dense && count >= 3 && area < .28) && !(dense && count >= 2 && area < .14) && !(allowOverlap && (count || p.faceAnalysisStatus==='unavailable'));
         // Image variance may be in thousands. It must never override crop safety.
         const quality = Math.log1p(Math.max(0, Number(p.score) || 0)) / 4;
-        return {p, slot, c, safe, score: c.retained * 16 + Math.min(quality, 4) + random() * 9};
+        const reference=assigned.find(Boolean)?.p;
+        const rgb=q=>Array.isArray(q?.avg)&&q.avg.length>=3?q.avg:null;
+        const a=rgb(p),b=rgb(reference);
+        const harmony=editorial&&a&&b?1-Math.min(1,Math.hypot(...a.map((v,i)=>v-b[i]))/300):0;
+        return {p, slot, c, safe, score: c.retained * 16 + Math.min(quality, 4) + harmony*3 + random() * 9};
       }).filter(r => r.safe).sort((a,b) => b.score-a.score);
       if (!ranked.length) return null;
       const best = ranked[0]; assigned[i] = best; fit += best.c.retained;
@@ -129,19 +133,22 @@
     const recent = [...new Set([...(previous?.recentFamilies||[]),previous?.dir].filter(Boolean))].slice(-3);
     const fresh = weights.filter(row=>row.weight>0 && !recent.includes(row.f.id));
     const family = families.find(f=>f.id===familyId) || weighted(fresh.length?fresh:weights.filter(row=>row.weight>0), random).f;
-    const gallery = families.find(f=>f.id==='gallery_book').variants;
+    const gallery = families.find(f=>f.id==='gallery_book').variants.filter(v=>v.photoCount===1);
     const pairs = families.find(f=>f.id==='editorial_pair').variants;
     const bg = backgroundMode==='collection'?style.background(family,photos,colors):colors.resolve(backgroundMode,photos,backgroundColor);
-    const candidates = [];
+    const candidates = [], editorial=family.id==='gallery_book';
+    const recentStructures=(previous?.dir===family.id?previous.recentStructures:[])||[], recentOpeners=(previous?.dir===family.id?previous.recentOpeners:[])||[];
+    const profiles=[[1,2,3,1],[2,1,3,2],[3,2,2,1],[4,2,1,1],[2,3,1,2],[1,4,2,1],[3,1,4,2],[2,2,3,1]];
     for (let attempt = 0; attempt < 12; attempt++) {
       let serial = 0, pool = [...photos], slides = [], totalFit = 0, fitCount = 0;
+      const profile=profiles[(attempt+(seed>>>0)%profiles.length)%profiles.length];
       const uid = () => `tpl_${seed}_${attempt}_${++serial}`;
       const layer = (p, slot, c, index = 0) => ({id:uid(),type:'img',photo:p,x:slot.x*W,y:slot.y*H,w:slot.w*W,h:slot.h*H,
         rot:slot.rotation||0,zoom:1,offX:c.offX,offY:c.offY,z:10+index,hidden:false,locked:false,moveMode:'crop',storyAuto:true});
       const page = kind => ({id:uid(),bg,frameFormat:formats.get(format).id,layers:[],palette:null,favorite:false,frameAuto:true,frameFamily:family.id,frameLayout:kind});
       const seen=[];
       function distinguish(sl){
-        const original=geometry(sl),memory=[...seen,...(previous?.recentGeometry||[])];
+        const original=geometry(sl),memory=[...seen,...(editorial?[]:(previous?.recentGeometry||[]))];
         if(!memory.some(g=>distance(original,g)<.045)){seen.push(original);return}
         const imgs=sl.layers.filter(l=>l.type==='img'),bounds=imgs.map(l=>{const a=l.rot*Math.PI/180,w=Math.abs(l.w*Math.cos(a))+Math.abs(l.h*Math.sin(a)),h=Math.abs(l.w*Math.sin(a))+Math.abs(l.h*Math.cos(a));return {x:l.x+l.w/2-w/2,y:l.y+l.h/2-h/2,w,h}});
         const x=Math.min(...bounds.map(b=>b.x)),y=Math.min(...bounds.map(b=>b.y)),w=Math.max(...bounds.map(b=>b.x+b.w))-x,h=Math.max(...bounds.map(b=>b.y+b.h))-y;
@@ -167,8 +174,9 @@
         pool = pool.filter(p=>!used.has(p.id)); totalFit += assigned.fit; fitCount++;
       }
       const wantedHero=pool.find(p=>p.id===heroPhotoId);
-      if(wantedHero || (!family.collageFirst && pool.length>=4 && (family.curated||['story','impact'].includes(brief.purpose)))){
-        const hero=wantedHero||[...pool].sort((a,b)=>heroScore(b,W,H)-heroScore(a,W,H))[0];
+      if(wantedHero || (!family.collageFirst && (!editorial||profile[0]===1) && pool.length>=4 && (family.curated||['story','impact'].includes(brief.purpose)))){
+        const rankedHeroes=[...pool].sort((a,b)=>heroScore(b,W,H)-heroScore(a,W,H));
+        const hero=wantedHero||(editorial?rankedHeroes.slice(0,Math.min(4,rankedHeroes.length)).sort((a,b)=>(heroScore(b,W,H)-(recentOpeners.includes(b.id)?10:0))-(heroScore(a,W,H)-(recentOpeners.includes(a.id)?10:0)))[attempt%Math.min(3,rankedHeroes.length)]:rankedHeroes[0]);
         const covers=family.covers||[{id:'editorial_hero',slots:[{x:.08,y:.06,w:.84,h:.80}],captionRegion:{x:.08,y:.9,w:.84,h:.06}}];
         const freshCovers=covers.filter(v=>v.id!==previous?.layouts?.[0]);
         const cover=(freshCovers.length?freshCovers:covers)[attempt % (freshCovers.length||covers.length)];
@@ -220,8 +228,9 @@
           const a=assign(v,pool,random,family.allowOverlap && v.id.startsWith('scrapbook'),W,H);
           if (!a) continue;
           const native=family.variants.some(x=>x.id===v.id);
-          const target=brief.density==='airy'?1.5:brief.density==='rich'?4:2.5;
-          let score=a.fit*8+(family.curated?a.assigned.reduce((n,r)=>n+r.slot.w*r.slot.h,0)*10:0)+(native?9:0)-Math.abs(v.photoCount-target)*2+random()*8;
+          const target=editorial?Math.min(pool.length,profile[slides.length%profile.length]):brief.density==='airy'?1.5:brief.density==='rich'?4:2.5;
+          let score=a.fit*8+(family.curated?a.assigned.reduce((n,r)=>n+r.slot.w*r.slot.h,0)*(editorial?22:10):0)+(native?9:0)-Math.abs(v.photoCount-target)*(editorial?13:2)+random()*(editorial?5:8);
+          if(editorial&&v.photoCount===1&&pool.length>1&&target>1)score-=9;
           const shape=a.assigned.map(row=>[row.slot.x,row.slot.y,row.slot.w,row.slot.h,row.slot.rotation||0]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
           if([...seen,...(previous?.recentGeometry||[])].some(g=>distance(shape,g)<.045))score-=24;
           if (v.id===slides.at(-1)?.frameLayout) score-=5;
@@ -283,14 +292,23 @@
       }
       const sig=signature(slides);
       const visual=visualSignature(slides);
+      const structure=slides.map(sl=>sl.layers.filter(l=>l.type==='img').length).join(',');
+      const opener=slides[0]?.layers.filter(l=>l.type==='img').sort((a,b)=>b.w*b.h-a.w*a.h)[0]?.photo.id;
+      const fill=slides.reduce((n,sl)=>n+sl.layers.filter(l=>l.type==='img').reduce((sum,l)=>sum+l.w*l.h/(W*H),0),0)/Math.max(1,slides.length);
       let score=totalFit/Math.max(fitCount,1)*12 + random()*4;
+      if(editorial){
+        score+=fill*25;
+        if(photos.length>1&&slides.every(sl=>sl.layers.filter(l=>l.type==='img').length===1))score-=22;
+        if(recentStructures.includes(structure))score-=35;
+        if(photos.length>2&&recentOpeners.includes(opener)&&!wantedHero)score-=8;
+      }
       if (previous?.signature===sig) score-=100;
       if (previous?.layouts?.join('|')===slides.map(sl=>sl.frameLayout).join('|')) score-=60;
       if(previous?.visualSignature===visual)score-=120;
       const shapes=slides.filter(sl=>!sl.storySpan).map(geometry);
       const opening=shapes[0],lastOpening=previous?.openingGeometry;
       if(lastOpening)score+=Math.min(.2,distance(opening,lastOpening))*80;
-      candidates.push({slides,familyId:family.id,familyName:family.name,signature:sig,visualSignature:visual,openingGeometry:opening,recentGeometry:[...(previous?.recentGeometry||[]),...shapes].slice(-32),recentFamilies:[...recent.filter(id=>id!==family.id),family.id].slice(-3),score});
+      candidates.push({slides,familyId:family.id,familyName:family.name,signature:sig,visualSignature:visual,openingGeometry:opening,recentGeometry:[...(previous?.recentGeometry||[]),...shapes].slice(-32),recentFamilies:[...recent.filter(id=>id!==family.id),family.id].slice(-3),recentStructures:[...recentStructures,structure].slice(-6),recentOpeners:[...recentOpeners,opener].filter(Boolean).slice(-3),score});
     }
     candidates.sort((a,b)=>b.score-a.score);
     return candidates[0];

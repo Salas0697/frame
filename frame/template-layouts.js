@@ -48,7 +48,12 @@
     else if(id==='cinema_club')interiors=[variant('still',[slot(.025,.19,.95,square?.56:.60)]),variant('double',[slot(.025,.07,.95,.36),slot(.025,.51,.95,.36)]),variant('reel',grid(1,3))];
     else if(id==='torn_atelier')interiors=[variant('portrait',[wide]),variant('diptych',grid(tall?1:2,tall?2:1)),variant('asymmetric',[slot(.055,.06,.89,.48),slot(.27,.59,.675,.29)])];
     else if(id==='linen_album')interiors=[variant('single',[wide]),variant('pair',grid(tall?1:2,tall?2:1)),variant('four',grid(2,2))];
-    else interiors=[variant('center',[wide]),variant('left',[slot(.055,.055,.84,.825)]),variant('right',[slot(.105,.075,.84,.805)])];
+    else interiors=[variant('center',[wide]),variant('left',[slot(.055,.055,.84,.825)]),variant('right',[slot(.105,.075,.84,.805)]),
+      variant('spread',grid(2,1)),variant('strips',grid(1,2)),
+      variant('triptych',grid(1,3)),
+      variant('feature_details',[slot(.06,.055,.88,.48),slot(.06,.557,.429,.323),slot(.511,.557,.429,.323)]),
+      variant('side_story',[slot(.06,.055,.53,.825),slot(.612,.055,.328,.4015),slot(.612,.4785,.328,.4015)]),
+      variant('contact_four',grid(2,2))];
     // End pages stay substantial; airy is intentional rather than a tiny thumbnail.
     if(id!=='museum_notes')interiors.push(variant('pause',[slot(id==='offset_studies'?.17:margin,.17,width*.88,.64)]),variant('coda',[slot(margin,.11,width,.77)]));
     const covers=[variant('cover_open',[wide]),variant('cover_offset',[slot(margin+(id==='gallery_book'?.035:0),.085,width*.94,.79)]),variant('cover_close',[slot(margin,.055,width,.80)])];

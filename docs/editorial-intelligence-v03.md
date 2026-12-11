@@ -1,0 +1,5 @@
+# Editorial intelligence v03 — first corrective pass
+
+Based on the supplied audit's recurring Gallery one-photo pages, repeated hero, low canvas coverage, delayed selector cards and hidden-sheet focus. Retains 38 families; adds six Gallery geometries, structural memory and rotating eligible opening photos, and a compact selector. Face and original coverage constraints are retained. Retro color presets now start at 60% when chosen; saved projects without an intensity retain 100%. Full composition filtering remains intentional; no selective skin mask is claimed.
+
+Isolated checks (synthetic metadata, not real-image browser tests): 1003 cases. Gallery sets: [{"kind":0,"structures":13,"openers":8,"meanFill":50,"allSingles":0},{"kind":1,"structures":16,"openers":7,"meanFill":50,"allSingles":0},{"kind":2,"structures":15,"openers":8,"meanFill":47,"allSingles":0},{"kind":3,"structures":12,"openers":8,"meanFill":54,"allSingles":0}]. Runtime syntax and content hash validated. Real-photo retest, browser build and export parity at partial intensity remain mandatory. Do not merge or deploy without review. No original audit photographs available in the evidence ZIP.
